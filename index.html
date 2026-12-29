@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#195475">
+<link rel="icon" href="data:,">
+<title>龙卷风家具行 · Twister Attic</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#235678;color:#fff8dc;font:15px/1.4 'PingFang SC',sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+#splash{display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(ellipse at 50% 40%,#57bac2,#125473 72%);letter-spacing:.2em}
+#splash b{font:900 32px/2 'Songti SC',serif}
+#splash i{width:90px;height:24px;border:5px solid #fff7d8;border-radius:50%;animation:whirl 1.3s infinite ease-in-out;box-shadow:0 12px 0 -4px #faad50,0 22px 0 -7px #fff7d8;margin-bottom:25px}
+@keyframes whirl{50%{transform:rotate(-12deg) scaleX(.65)}}
+canvas{display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header,nav,footer{position:fixed;z-index:1;pointer-events:none}
+header{top:4%;left:3.6%;color:#103e5b;transform:rotate(-3deg)}
+h1{margin:0;font:900 clamp(22px,2.4vw,48px)/1.4 'Songti SC',serif;letter-spacing:.06em;text-shadow:0 2px #fffbe3,0 0 14px #efffff}
+header small{display:flex;align-items:center;justify-content:space-between;letter-spacing:.25em;font:bold clamp(8px,.8vw,15px) Georgia}
+header small:after,header small:before{content:'';background:currentColor;width:14%;height:1px}
+nav{top:4%;right:3%;display:flex;gap:9px}
+button,aside{border:1px solid #fff9d891;border-radius:40px;background:#123d55e8;color:#fff8dd;box-shadow:0 4px 12px #12365430}
+button{cursor:pointer;pointer-events:auto;padding:10px 16px;font-size:14px;font-family:inherit;font-weight:600;touch-action:manipulation}
+button:hover,button[aria-pressed=true]{background:#ae4331}
+footer{bottom:max(2.6%,env(safe-area-inset-bottom));width:100%;display:grid;justify-items:center;gap:6px;text-align:center}
+aside{padding:10px 21px;letter-spacing:.04em;font-weight:600}
+em{font:900 18px/1 sans-serif;color:#ffd66a}
+footer small{font-size:12px;letter-spacing:.1em;text-shadow:0 1px 4px #092e46,0 1px 4px #092e46}
+@media(max-width:660px),(max-height:510px){nav{gap:5px}button{padding:9px 10px;font-size:12px}aside{padding:9px 12px;font-size:12px}footer small{font-size:10px}header{top:3%}nav{top:3%}h1{font-size:20px}}
+</style>
+  <script type="module" crossorigin src="/twister-attic-web/assets/index-BYwVa0p_.js"></script>
+</head>
+<body>
+<div id="splash" role="status"><i></i><b>龙卷风家具行</b><span>正在给浴缸系上风绳…</span></div>
+<header><h1>龙卷风家具行</h1><small>TWISTER ATTIC</small></header>
+<nav><button id="eye" aria-pressed="false">◎ 风眼</button><button id="reset">↻ 重置</button></nav>
+<footer><aside id="hint" aria-live="polite"></aside><small>拖空处环视　·　滚轮或双指缩放</small></footer>
+<!-- GAME-LOADING-BOOT:START -->
+<style data-game-loading>
+#splash{position:fixed;inset:0;z-index:2147483647;transition:opacity .32s ease}
+#splash[data-loading-state="done"]{opacity:0;pointer-events:none}
+#splash [data-loading-progress]{display:flex;align-items:center;gap:10px;width:min(240px,64vw);margin-top:12px}
+#splash [data-loading-progress][hidden]{display:none}
+#splash [data-loading-progress] progress{flex:1;height:6px;accent-color:currentColor}
+#splash [data-loading-percent]{font-style:normal;font-size:12px;letter-spacing:.04em;min-width:3em;text-align:right;font-variant-numeric:tabular-nums;opacity:.88}
+#splash [data-loading-retry]{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:16px}
+#splash [data-loading-retry][hidden]{display:none}
+#splash [data-loading-error]{margin:0;font-size:13px;opacity:.9;letter-spacing:.04em}
+#splash [data-loading-retry-btn]{appearance:none;border:1px solid currentColor;background:transparent;color:inherit;padding:7px 18px;border-radius:999px;font:inherit;font-size:13px;letter-spacing:.08em;cursor:pointer}
+#splash [data-loading-retry-btn]:hover{opacity:.82}
+@media (prefers-reduced-motion:reduce){#splash{transition:none}}
+</style>
+<script data-game-loading>
+(function(){
+  var el=document.getElementById('splash');
+  if(!el||window.__GAME_LOADING__)return;
+  el.setAttribute('data-loading-state','loading');
+  var textEl=el.querySelector('[data-loading-text]')||el.querySelector('span');
+  if(textEl)textEl.setAttribute('data-loading-text','');
+  var progWrap=el.querySelector('[data-loading-progress]');
+  if(!progWrap){
+    progWrap=document.createElement('div');
+    progWrap.setAttribute('data-loading-progress','');
+    progWrap.hidden=true;
+    progWrap.innerHTML='<progress value="0" max="1" aria-label="加载进度"></progress><em data-loading-percent></em>';
+    el.appendChild(progWrap);
+  }
+  var bar=progWrap.querySelector('progress');
+  var pct=progWrap.querySelector('[data-loading-percent]');
+  var retryWrap=el.querySelector('[data-loading-retry]');
+  if(!retryWrap){
+    retryWrap=document.createElement('div');
+    retryWrap.setAttribute('data-loading-retry','');
+    retryWrap.hidden=true;
+    retryWrap.innerHTML='<p data-loading-error></p><button type="button" data-loading-retry-btn>重新加载</button>';
+    el.appendChild(retryWrap);
+  }
+  var errEl=retryWrap.querySelector('[data-loading-error]');
+  var retryBtn=retryWrap.querySelector('[data-loading-retry-btn]');
+  if(retryBtn){retryBtn.onclick=function(){location.reload();};}
+  var state='loading';
+  var STALL_MS=45000;
+  var slowMsg='加载耗时较长，可点击重试';
+  var slowTimer=0;
+  var lastRatio=-1;
+  var lastMsg=textEl?textEl.textContent:'';
+  function clearSlow(){
+    if(slowTimer){clearTimeout(slowTimer);slowTimer=0;}
+  }
+  function hideSlow(){
+    el.removeAttribute('data-loading-slow');
+    if(errEl&&errEl.textContent===slowMsg)errEl.textContent='';
+    if(state==='loading')retryWrap.hidden=true;
+  }
+  function armSlow(){
+    clearSlow();
+    if(state!=='loading')return;
+    slowTimer=setTimeout(function(){
+      if(state!=='loading')return;
+      el.setAttribute('data-loading-slow','true');
+      if(errEl&&!errEl.textContent)errEl.textContent=slowMsg;
+      retryWrap.hidden=false;
+    },STALL_MS);
+  }
+  function bumpSlow(){
+    hideSlow();
+    armSlow();
+  }
+  armSlow();
+  function cleanup(){
+    clearSlow();
+    window.removeEventListener('error',onErr,true);
+    window.removeEventListener('unhandledrejection',onRej);
+  }
+  function fail(msg){
+    if(state==='done')return;
+    state='error';
+    cleanup();
+    el.removeAttribute('data-loading-slow');
+    el.setAttribute('data-loading-state','error');
+    if(errEl)errEl.textContent=msg||'资源加载失败，请检查网络后重试';
+    retryWrap.hidden=false;
+  }
+  function onErr(e){
+    if(state!=='loading')return;
+    var t=e&&e.target;
+    if(t&&t!==window&&(t.tagName==='SCRIPT'||(t.tagName==='LINK'&&t.rel==='stylesheet'))){
+      fail('核心资源加载失败，请检查网络后重试');
+      return;
+    }
+    if(e&&e.error){fail('游戏启动异常，请点击重新加载');}
+  }
+  function onRej(){
+    if(state!=='loading')return;
+    fail('资源初始化失败，请点击重新加载');
+  }
+  window.addEventListener('error',onErr,true);
+  window.addEventListener('unhandledrejection',onRej);
+  window.__GAME_LOADING__={
+    getState:function(){return state;},
+    setMessage:function(msg){
+      if(state!=='loading'||!msg)return;
+      var s=String(msg);
+      if(textEl)textEl.textContent=s;
+      if(s!==lastMsg){lastMsg=s;bumpSlow();}
+    },
+    setProgress:function(loaded,total,msg){
+      if(state!=='loading')return;
+      var advanced=false;
+      if(msg){
+        var s=String(msg);
+        if(textEl)textEl.textContent=s;
+        if(s!==lastMsg){lastMsg=s;lastRatio=-1;advanced=true;}
+      }
+      if(typeof total==='number'&&total>0&&typeof loaded==='number'&&loaded>=0){
+        var r=Math.max(0,Math.min(1,loaded/total));
+        progWrap.hidden=false;
+        if(bar)bar.value=r;
+        if(pct)pct.textContent=Math.round(r*100)+'%';
+        if(r>lastRatio){lastRatio=r;advanced=true;}
+      }
+      if(advanced)bumpSlow();
+    },
+    fail:fail,
+    ready:function(){
+      if(state!=='loading')return;
+      state='done';
+      cleanup();
+      var remove=function(){if(el.parentNode)el.parentNode.removeChild(el);};
+      var hide=function(){
+        el.setAttribute('data-loading-state','done');
+        el.addEventListener('transitionend',remove,{once:true});
+        setTimeout(remove,500);
+      };
+      if(typeof requestAnimationFrame==='function')requestAnimationFrame(hide);
+      else hide();
+    }
+  };
+})();
+</script>
+<!-- GAME-LOADING-BOOT:END -->
+</body></html>
